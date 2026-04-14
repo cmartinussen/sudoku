@@ -1,0 +1,57 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="SudokuMaui.MainPage"
+             Title="Sudoku">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="14">
+            <Label Text="Sudoku"
+                   FontSize="30"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center" />
+
+            <Label Text="Offline play with rule checking and 3 difficulty levels"
+                   HorizontalOptions="Center"
+                   HorizontalTextAlignment="Center"
+                   FontSize="14"
+                   TextColor="Gray" />
+
+            <Grid ColumnDefinitions="*,Auto"
+                  ColumnSpacing="10">
+                <Picker x:Name="DifficultyPicker"
+                        Title="Difficulty"
+                        SelectedIndexChanged="OnDifficultyChanged"
+                        SemanticProperties.Description="Select puzzle difficulty" />
+
+                <Button Grid.Column="1"
+                        Text="New Game"
+                        Clicked="OnNewGameClicked"
+                        SemanticProperties.Hint="Create a new puzzle" />
+            </Grid>
+
+            <Grid x:Name="SudokuGrid"
+                  RowSpacing="1"
+                  ColumnSpacing="1"
+                  BackgroundColor="#303030"
+                  HeightRequest="370"
+                  HorizontalOptions="Center"
+                  WidthRequest="370" />
+
+            <HorizontalStackLayout Spacing="10">
+                <Button Text="Clear Selected"
+                        Clicked="OnClearSelectedClicked"
+                        HorizontalOptions="FillAndExpand" />
+                <Button Text="Check"
+                        Clicked="OnCheckClicked"
+                        HorizontalOptions="FillAndExpand" />
+            </HorizontalStackLayout>
+
+            <Label x:Name="StatusLabel"
+                   FontSize="15"
+                   HorizontalTextAlignment="Center"
+                   TextColor="#1F2937" />
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
