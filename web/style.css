@@ -1,0 +1,197 @@
+:root {
+  --bg: #f4efe4;
+  --ink: #102220;
+  --accent: #0d7a6d;
+  --accent-soft: #c3efe8;
+  --panel: #fffaf2;
+  --line: #1f2f2d;
+  --muted: #61706c;
+  --error: #b31336;
+  --ok: #10763c;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Space Grotesk", sans-serif;
+  color: var(--ink);
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 12% 12%, #f7d3a0 0%, transparent 28%),
+    radial-gradient(circle at 90% 18%, #9fdccf 0%, transparent 24%),
+    linear-gradient(140deg, #f8f4ec 0%, #f1e6d1 45%, #e7f3ee 100%);
+  display: grid;
+  place-items: center;
+  padding: 1.2rem;
+}
+
+.background-orb {
+  position: fixed;
+  border-radius: 999px;
+  filter: blur(34px);
+  z-index: -1;
+}
+
+.orb-a {
+  width: 160px;
+  height: 160px;
+  background: rgba(13, 122, 109, 0.24);
+  top: 10%;
+  right: 7%;
+  animation: float 5.4s ease-in-out infinite;
+}
+
+.orb-b {
+  width: 180px;
+  height: 180px;
+  background: rgba(245, 166, 35, 0.24);
+  bottom: 8%;
+  left: 6%;
+  animation: float 6.2s ease-in-out infinite reverse;
+}
+
+.app-shell {
+  width: min(680px, 100%);
+  background: color-mix(in srgb, var(--panel) 90%, white 10%);
+  border: 3px solid var(--line);
+  border-radius: 20px;
+  box-shadow: 0 20px 50px rgba(26, 38, 33, 0.2);
+  padding: clamp(1rem, 2.5vw, 1.8rem);
+  transform: translateY(10px);
+  animation: rise-in 550ms cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+.topbar h1 {
+  margin: 0;
+  font-size: clamp(2rem, 7vw, 2.8rem);
+  letter-spacing: -0.04em;
+}
+
+.topbar p {
+  margin: 0.3rem 0 1rem;
+  color: var(--muted);
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.controls label {
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+select,
+button {
+  border: 2px solid var(--line);
+  border-radius: 10px;
+  font: inherit;
+  padding: 0.5rem 0.8rem;
+  background: #fff;
+}
+
+button {
+  cursor: pointer;
+  font-weight: 700;
+  transition: transform 140ms ease, background 140ms ease;
+}
+
+button:hover {
+  transform: translateY(-1px);
+  background: var(--accent-soft);
+}
+
+.board-wrap {
+  overflow-x: auto;
+}
+
+.sudoku-board {
+  width: min(540px, 95vw);
+  aspect-ratio: 1 / 1;
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  border: 4px solid var(--line);
+  background: #fff;
+}
+
+.cell {
+  border: 1px solid #7a8a85;
+  text-align: center;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: clamp(1rem, 2.8vw, 1.5rem);
+  color: #173733;
+  background: #fff;
+  outline: none;
+}
+
+.cell[data-fixed="true"] {
+  font-weight: 700;
+  background: #eff7f6;
+}
+
+.cell.invalid {
+  background: #ffebef;
+  color: #7b1025;
+}
+
+.cell:nth-child(3n) {
+  border-right-width: 2px;
+}
+
+.cell:nth-child(n + 19):nth-child(-n + 27),
+.cell:nth-child(n + 46):nth-child(-n + 54) {
+  border-bottom-width: 2px;
+}
+
+.status {
+  min-height: 1.5rem;
+  margin: 0.85rem 0 0;
+  font-weight: 600;
+}
+
+.status.ok {
+  color: var(--ok);
+}
+
+.status.error {
+  color: var(--error);
+}
+
+@keyframes rise-in {
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@media (max-width: 560px) {
+  .app-shell {
+    border-radius: 14px;
+  }
+
+  .controls {
+    gap: 0.45rem;
+  }
+
+  select,
+  button {
+    flex: 1;
+    min-width: 0;
+  }
+}

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sudoku Online</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="background-orb orb-a"></div>
+  <div class="background-orb orb-b"></div>
+
+  <main class="app-shell">
+    <header class="topbar">
+      <h1>Sudoku</h1>
+      <p>Play in your browser. No install needed.</p>
+    </header>
+
+    <section class="controls" aria-label="Game controls">
+      <label for="difficulty">Difficulty</label>
+      <select id="difficulty">
+        <option value="44">Easy</option>
+        <option value="36" selected>Medium</option>
+        <option value="30">Hard</option>
+      </select>
+      <button id="new-game" type="button">New Game</button>
+      <button id="check-game" type="button">Check</button>
+    </section>
+
+    <section class="board-wrap" aria-label="Sudoku board">
+      <div id="sudoku-board" class="sudoku-board" role="grid" aria-label="Sudoku"></div>
+    </section>
+
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+  </main>
+
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
